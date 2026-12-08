@@ -1,5 +1,8 @@
 pipeline {
 agent any
+environment{
+    PATH="/usr/local/bin/npm"
+}
 stages {
 stage('Checkout Code') {
 steps {
@@ -19,7 +22,7 @@ sh 'npx playwright install chromium'
 }
 stage('Execute Playwright Tests') {
 steps {
-bat 'npx playwright test'
+sh 'npx playwright test'
 }
 }
 }
