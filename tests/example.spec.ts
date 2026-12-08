@@ -18,7 +18,7 @@ test('Validate employee in MySQL', async () => {
         await connection.end();
     }
 });
-test.only('Retrieve all employees',async()=>{
+test('Retrieve all employees',async()=>{
 
     const connection=await getConnection();
     try{
