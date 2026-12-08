@@ -1,8 +1,8 @@
 pipeline {
 agent any
-environment{
-    PATH="/usr/local/bin/npm"
-}
+environment {
+        PATH = "/usr/local/bin:${env.PATH}"
+    }
 stages {
 stage('Checkout Code') {
 steps {
