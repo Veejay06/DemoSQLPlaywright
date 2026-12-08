@@ -23,15 +23,21 @@ sh 'npx playwright install chromium'
 }
 stage('Execute Playwright Tests') {
 steps {
-sh 'npx playwright test'
+//sh 'npx playwright test'
+sh '''
+                    node backend/server.js &
+                    SERVER_PID=$!
+                    sleep 2
+                    npx playwright test
+                    TEST_EXIT_CODE=$?
+                    kill $SERVER_PID 2>/dev/null || true
+                    exit $TEST_EXIT_CODE
+                '''
 }
 }
 }
 post {
 always {
-/*archiveArtifacts artifacts:
-'playwright-report/**, test-results/**',
-allowEmptyArchive: true*/
 archiveArtifacts artifacts: 'playwright-report/**, test-results/**', allowEmptyArchive: true
 echo 'Playwright execution completed'
 }
