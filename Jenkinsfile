@@ -2,6 +2,7 @@ pipeline {
 agent any
 environment {
         PATH = "/usr/local/bin:${env.PATH}"
+        DB_PASSWORD = credentials('MYSQL_PASSWORD')
     }
 stages {
 stage('Checkout Code') {
