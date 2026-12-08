@@ -9,12 +9,12 @@ checkout scm
 }
 stage('Install Dependencies') {
 steps {
-bat 'npm ci'
+sh 'npm ci'
 }
 }
 stage('Install Playwright Browsers') {
 steps {
-bat 'npx playwright install chromium'
+sh 'npx playwright install chromium'
 }
 }
 stage('Execute Playwright Tests') {
@@ -25,9 +25,10 @@ bat 'npx playwright test'
 }
 post {
 always {
-archiveArtifacts artifacts:
+/*archiveArtifacts artifacts:
 'playwright-report/**, test-results/**',
-allowEmptyArchive: true
+allowEmptyArchive: true*/
+archiveArtifacts artifacts: 'playwright-report/**, test-results/**', allowEmptyArchive: true
 echo 'Playwright execution completed'
 }
 success {
